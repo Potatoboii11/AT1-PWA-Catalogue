@@ -1,23 +1,28 @@
 @import url("https://fonts.googleapis.com/css?family=Nunito:400,700&display=swap");
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 body {
-  background: #fdfdfd;
+  background: #000000;
   font-family: "Nunito", sans-serif;
   font-size: 1rem;
 }
 main {
-  max-width: 900px;
+  /*wider pages so the cards grid can show more columns*/
+  max-width: 1200px;
+  width: calc(100% - 2rem);
   margin: auto;
   padding: 0.5rem;
   text-align: center;
+  background: #000000;
+  border-radius: 10px;
 }
 
-
-nav {
+/*nav bar */
+nav { 
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -31,24 +36,37 @@ nav ul {
 }
 nav li {
     margin-right: 1rem;
-  }
+}
 nav ul li a {
-    text-decoration-line:none;
-    text-transform: uppercase; 
-    color: #393b45;
-  }
+    text-decoration-line:  none;
+    text-transform:  uppercase;
+    color:  #ffffff;
+}
 nav ul li a:hover {
-    color: #14E6DD;
+    color:#14E6DD;
 }
 nav h1 {
-    color: #106D69;
+    color: #ffffff;
     margin-bottom: 0.5rem;
 }
 
+nav {
+  border: 2px solid #ffffff; /* or try #ffffff or #888 */
+  border-radius: 10px;
+  padding: 1rem;
+  background: #303030;
+}
 
+/* https://css-tricks.com/snippets/css/a-guide-to-flexbox/ - source for flex settings in this css*/
+.container {
+  background: linear-gradient(to bottom, #0a0a0a, #000000);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+/* container as grid to display cards more nicely*/
 .container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); /*smalelr cards so more can fit on the screen */
   grid-gap: 1rem;
   justify-content: center;
   align-items: center;
@@ -56,34 +74,80 @@ nav h1 {
   padding: 1rem 0;
   }
 .card {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  width: 17rem;
-  background: #fff;
+  position: relative;
+  width: 100%;
+  max-width: 17rem;
+  height: 20rem;
+  background: #726666;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
   border-radius: 10px;
   margin: auto;
   overflow: hidden;
 }
-.card-image {
+/* overlay effect*/
+.card-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 34%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.82) 100%);
+    transform: translateY(115%);
+    transition: transform 280ms ease;
+    pointer-events: none;
+}
+.card img {
   width: 100%;
-  height: 15rem;
+  height: 100%;
   object-fit: cover;
+  pointer-events: none;
+}
+/*https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover - overlay tutorial*/
+.card:hover .card-overlay {
+  transform: translateY(0);
+}
+
+.card-content {
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  width: 100%;
+  text-align: left;
 }
 .card-name {
-  color: #222;
+  color: #ffffff;
   font-weight: 700;
   text-transform: capitalize;
-  font-size: 1.1rem;
-  margin-top: 0.5rem;
+  font-size: 1.05rem;
+  margin: 0 0 0.25rem 0;
 }
+
+.card-popularity {
+  font-size: 0.85rem;
+  color: #d6d6d6;
+  margin: 0 0 0.2rem 0;
+}
+.card-rating {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+
+.card:hover .card-popularity,
+.card:hover .card-rating {
+  opacity: 1;
+  max-height: 3rem;
+  transform: translateY(0);
+}
+
 .card-about {
-  text-overflow: ellipsis;
-  width: 15rem;
-  white-space: nowrap;
+  font-size: 0.9rem;
+  max-height: 3.6rem;
   overflow: hidden;
-  margin-bottom:1rem;
+  text-overflow: ellipsis;
+  margin-bottom: 0.5rem;
 }
 .btn {
   border:none;
@@ -95,8 +159,8 @@ nav h1 {
   margin:0 1rem;
   padding:.25rem 2rem;
   transition:all .25s ease-in-out;
-  background: hsl(110,21%,93%);
-  color:hsl(141,100%,22%);
+  background: hsl(0, 0%, 78%);
+  color: hsl(141,100%,22%);
   margin-bottom:1rem;
 }
 .btn:focus, .btn:hover {
@@ -108,4 +172,186 @@ nav h1 {
   margin-top:2rem;
   text-align: justify;
   text-justify: inter-word;
+}
+.box {
+  background: #060606;
+  padding: 1.5rem 2rem;
+  margin: 0 auto 1.5rem auto;
+  border-radius: 40px;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(900px, 96%);
+  text-align: center;
+}
+
+/* container for the game cards, so that they dont show vertically, but in a grid */
+.cards-container {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  align-items: start;
+  justify-items: center; /* centering the cards */
+  width: 100%;
+}
+.box h2 {
+  color: #ffffff; 
+  font-weight: 700;
+}
+.box p {
+  color: #dcdcdc; 
+}
+
+/*searching*/
+.search-box {
+  display: flex;
+  align-items: center;
+  margin-right: 1rem;
+}
+.search-box input[type="text"] {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 5px 0 0 5px;
+  font-size: 1rem;
+}
+.search-icon {
+  height: 40px;
+  width: 40px;
+  cursor: pointer;
+  margin-right: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.search-icon:hover {
+  transform: scale(1.1);
+}
+
+
+.search-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #060606;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 20px;
+}
+
+/* search bar making it wide */
+.wide-search-box {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 1rem;
+}
+
+.wide-search-box input[type="text"] {
+  flex: 1;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px 0 0 10px;
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+.wide-search-box button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 0 10px 10px 0;
+  background: #14E6DD;
+  color: #000000;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.wide-search-box button:hover {
+  background: #10cfc9;
+}
+
+.filter-options {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.filter-options label {
+  margin-right: 0.5rem;
+  font-weight: bold;
+}
+
+.filter-options select {
+  padding: 0.5rem;
+  border-radius: 5px;
+  background: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #333;
+}
+
+/*game.html styling, details page*/
+
+.game-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.game-image {
+  flex: 0 0 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.game-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+.viewer-rating {
+  width: 100%;
+  text-align: left;
+}
+
+.viewer-rating label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+}
+
+.viewer-rating select{
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border-radius: 5px;
+  background: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #333;
+}
+
+.game-info  {
+  flex: 1;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.game-info h2{
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.game-info p{
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
 }

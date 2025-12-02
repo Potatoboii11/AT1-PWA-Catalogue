@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self';">
+    <link rel="stylesheet" href="css/style.css" />
+    <title>MyGameList</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/x-icon" href="/images/PWA - Favicon (1).png">
+  </head>
+  <body>
+    <main>
+      <nav>
+        <img src="images/PWA - Logo (1).png"/>
+        <h1>MyGameList</h1>
+        <ul class="topnav">
+            <img src="images/searchicon.png" id="search-nav-button" alt="Search" class="search-icon" />
+            <li><a href="/">Home</a></li>
+        </ul>
+      </nav> <!--before this point, is the same-->
+      <div class="container">
+        <div class="box">
+          <div class="game-layout">
+            <div class="game-image">
+              <img id="game-cover" src="/images/placeholder.png" alt="Game Cover" />
+              <div class="viewer-rating">
+                <label for="viewer-rating"><strong>Your Rating:</strong></label>
+                <select id="viewer-rating">
+                  <option value="">Rate this game</option> <!-- user game rating dropdown box-->
+                  <option value="5">★★★★★</option> <!--value corresponding to option is stored-->
+                  <option value="4">★★★★</option>
+                  <option value="3">★★★</option>
+                  <option value="2">★★</option>
+                  <option value="1">★</option>
+                </select>
+              </div>
+            </div>
+          <div class="game-info" id="game-details">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,32 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html> 
+<html lang="en"> <!--language set t english-->
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- scaling for mobile devices -->
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <meta http-equiv="Content-Security-Policy" content="script-src 'self';">
-    <link rel="stylesheet" href="css/style.css" />
-    <title>VSCode Extension Catalogue</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self';"> <!--only allows scripts from this site, blocking external scripts-->
+    <link rel="stylesheet" href="css/style.css" /> <!-- loading my style sheets -->
+    <title>MyGameList</title> <!--browser title-->
     <link rel="manifest" href="manifest.json" />
-    <link rel="icon" type="image/x-icon" href="/images/PWA - Favicon (1).png">
+    <link rel="icon" type="image/x-icon" href="/images/PWA - Favicon (1).png"> <!--favicon-->
   </head>
   <body>
     <main>
-      <nav>
-        <img src="images/PWA - Logo (1).png)"/>
-        <h1>VSCode Extensions</h1>
+      <nav> <!-- nav bar, with logo, site title and search icon -->
+        <img src="images/PWA - Logo (1).png"/> 
+        <h1>MyGameList</h1>
         <ul class="topnav">
-          <li><a href="#">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="suggest.html">Suggest</a></li>
+            <img src="images/searchicon.png" id="search-nav-button" alt="Search" class="search-icon" />
         </ul>
       </nav>
-      <div class="container">
-        
+      <div class="container"> <!--main container -->
+        <div class = 'box'>
+          <h2>Welcome to MyGameList!</h2>
+          <p>Discover and add rate your favorite games!</p>
       </div>
-
-
+        <div id="cards-container" class="cards-container"> <!-- empty for now, cards will be inserted by app.js -->
+        </div>
+      </div>
     </main>
-    <script src="js/app.js"></script>
+    <script src="js/app.js"></script> <!--loads the logic for the home page -->
   </body>
 </html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Search results</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <main>
+      <nav>
+        <img src="images/PWA - Logo (1).png" alt="Logo" />
+        <h1>MyGameList - Search</h1>
+        <ul class="topnav">
+          <li><a href="/">Home</a></li>
+        </ul> <!-- same as other files -->
+      </nav>
+      <section class="search-controls"> 
+        <div class="wide-search-box"> 
+          <input type="text" placeholder="Search for games..." />
+          <button type="button">Search</button> <!--input and box to for search -->
+        </div>
+        <div class="filter-options">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select">
+            <option value= "popularity">Popularity</option>
+            <option value="rating">Rating</option>
+            <option value ="release_date">Release Date</option> <!-- Drop down box for sort options-->
+          </select>
+          <label for="genre-filter">Filter by Genre:</label>  <!-- drop down box for genre filter-->
+          <select id="genre-filter">
+              <option value = "all">All</option> 
+              <option value="action">Action</option>
+              <option value = "action rpg">Action RPG</option>
+              <option value="adventure">Adventure</option>
+              <option value ="co-op">Co-op</option>
+              <option value="fighting">Fighting</option>
+              <option value ="fps">FPS</option>
+              <option value="horror">Horror</option>
+              <option value ="indie">Indie</option>
+              <option value="metroidvania">Metroidvania</option>
+              <option value="multiplayer">Multiplayer</option>
+              <option value ="open world">Open World</option>
+              <option value="party">Party</option>
+              <option value="platformer">Platformer</option>
+              <option value ="puzzle">Puzzle</option>
+              <option value ="racing">Racing</option>
+              <option value="relaxation" >Relaxation</option>
+              <option value= "rogue-lite" >Rogue-lite </option>
+              <option value ="rpg">RPG</option>
+              <option value ="run-and-gun" >Run-and-Gun</option>
+              <option value = "sandbox">Sandbox</option>
+              <option value ="shooter">Shooter</option>
+              <option value= "simulation">Simulation</option>
+              <option value="sports">Sports</option>
+              <option value= "story">Story</option>
+            </select>
+        </div>
+      </section>
+      <div class= "container">
+        <div class= "box">
+          <h2 id = "results-heading">Search results</h2>
+          <h3 id="query-term">All Games</h3> <!-- Search results text contianer-->
+        </div> 
+        <div id= "cards-container" class="cards-container"></div> <!-- from before -->
+      </div>
+    </main>
+    <script src="js/search.js"></script> <!-- search.js for logic -->
+  </body>
+</html>
